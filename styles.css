@@ -1,0 +1,194 @@
+/* -------------------------------------------------------
+   VARIABLES Y RESET
+------------------------------------------------------- */
+:root{
+    --fondo-pastel: #ffffff;
+    --rosa-corazon: #ff9acb;
+}
+
+*{
+    box-sizing: border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:'Poppins', Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--fondo-pastel);
+    transition: background 600ms ease;
+}
+
+body.dark{
+    background:#000;
+}
+
+/* -------------------------------------------------------
+   BOTÓN ENCENDER LUZ
+------------------------------------------------------- */
+.btn-luz{
+    position:absolute;
+    z-index:60;
+    bottom:36px;
+    padding:12px 22px;
+    border-radius:12px;
+    border:0;
+    background:linear-gradient(180deg,#ffea5c,#ffd400);
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.45);
+    animation:pulse 1.4s infinite;
+}
+@keyframes pulse{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.06); }
+    100%{ transform:scale(1); }
+}
+
+/* -------------------------------------------------------
+   CONTENEDOR PRINCIPAL
+------------------------------------------------------- */
+.carta-container{
+    position:relative;
+    width:100%;
+    max-width:480px;
+    padding:28px 16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* -------------------------------------------------------
+   MENSAJE DEL OSO
+------------------------------------------------------- */
+.mensaje-oso{
+    font-size:20px;
+    color:#d36fa6;
+    text-align:center;
+    margin-bottom:12px;
+    font-weight:600;
+    max-width:360px;
+    line-height:1.25;
+}
+
+#mensajeOso{
+    color:white;
+}
+
+/* -------------------------------------------------------
+   CORAZÓN LATIENDO
+------------------------------------------------------- */
+.corazon{
+    display:inline-block;
+    color:var(--rosa-corazon);
+    margin-left:6px;
+    transform-origin:center;
+    animation:latir 1.2s infinite;
+}
+@keyframes latir{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.16); }
+    100%{ transform:scale(1); }
+}
+
+/* -------------------------------------------------------
+   OSO (BOTÓN)
+------------------------------------------------------- */
+.oso{
+    width:300px;
+    max-width:86%;
+    cursor:pointer;
+    user-select:none;
+    -webkit-user-drag:none;
+    background:transparent;
+    mix-blend-mode:multiply;
+    transition:transform .18s ease;
+}
+.oso:active{
+    transform:scale(.98);
+}
+
+/* -------------------------------------------------------
+   CARTA (CENTRAJE PERFECTO)
+------------------------------------------------------- */
+.carta{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+
+    width:90%;
+    max-width:460px; /* ⭐ ¡HEMOS AUMENTADO EL ANCHO MÁXIMO AQUÍ! */
+
+    max-height:80vh;
+    overflow-y:auto;
+
+    background:white;
+    padding:20px 24px; /* ⭐ Aumentamos el padding para que el texto no toque los bordes */
+    border-radius:16px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    text-align:center;
+    display:none;
+    
+    /* ... (rest of the styles are the same) ... */
+}
+
+@keyframes abrirCarta{
+    0%{
+        /* El transform debe reflejar el centrado */
+        transform:translate(-50%, -50%) scale(.75);
+        opacity:0;
+    }
+    100%{
+        transform:translate(-50%, -50%) scale(1);
+        opacity:1;
+    }
+}
+
+.titulo-carta{
+    margin-bottom:12px;
+    font-size:20px;
+    font-weight:600;
+    color:#ff66a3;
+}
+
+.texto-carta{
+    color:#414141;
+    line-height:1.55;
+    font-size:15px;
+    margin-bottom: 12px; /* Añadimos margen para separar los párrafos */
+    padding-right:6px;        /* espacio para el scroll */
+}
+
+/* -------------------------------------------------------
+   BOTÓN CERRAR
+------------------------------------------------------- */
+.cerrar-carta{
+    margin-top:18px;
+    background:#ffd3ea;
+    border:0;
+    padding:10px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+    transition:0.2s;
+}
+
+.cerrar-carta:hover{
+    background:#ffb8db;
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------- */
+@media(max-width:420px){
+    .mensaje-oso{ font-size:18px; }
+    .oso{ width:250px; }
+    /* Ajustamos el max-height para evitar que la carta se vea muy grande en móviles */
+    .carta{ max-width:260px; padding:20px 14px; max-height:75vh;}
+}
